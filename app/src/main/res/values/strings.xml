@@ -31,6 +31,8 @@
     <string name="edit_preset">Preset bearbeiten</string>
     <string name="edit_presets">Presets bearbeiten</string>
     <string name="quick_timer">Schnell</string>
+    <string name="quick_preview">Timer über %1$s</string>
+    <string name="quick_zero">Dauer wählen</string>
     <string name="until_time">Bis Uhrzeit</string>
     <string name="hint_long_press">Tippen startet den Timer, lange drücken zum Bearbeiten.</string>
     <string name="hint_reorder">Am Griff rechts ziehen, um die Reihenfolge zu ändern. Tippen zum Bearbeiten.</string>

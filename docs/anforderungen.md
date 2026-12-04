@@ -23,7 +23,7 @@ Prioritäten: **MVP** = erste Version · **v1.1** = kurz danach · **Später** =
 | P3 | Reihenfolge per Drag & Drop änderbar | ✅ |
 | P4 | Mitgelieferte Standard-Presets: 3 min Tee · 10 min · 25 min Pomodoro | ✅ |
 | P5 | Pro Preset einstellbar: **Ton**, **Vibration** an/aus | ✅ |
-| P6 | Zusätzlich ein freier **Schnell-Timer** (Dauer eingeben → Start), ohne ihn zu speichern | ✅ |
+| P6 | Zusätzlich ein freier **Schnell-Timer** (Dauer per Scrollrad wählen → Start), ohne ihn zu speichern | ✅ |
 | P7 | *(v1.1)* „Als Preset speichern“ direkt aus einem laufenden Schnell-Timer | ⏳ |
 
 ## 3. Countdown bis Uhrzeit (MVP)

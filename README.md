@@ -16,7 +16,7 @@ Anforderungen und Umsetzungsstand: [docs/anforderungen.md](docs/anforderungen.md
 ## Funktionen
 
 - **Presets** als Kacheln (Name, Dauer in h/min, Emoji, Farbe, Ton, Vibration); Tippen startet, lange drücken bearbeitet, Reihenfolge per Drag & Drop
-- **Schnell-Timer** ohne Speichern
+- **Schnell-Timer** ohne Speichern, Dauer per Scrollrad (Stunden / Minuten, Minuten endlos drehbar)
 - **Bis Uhrzeit**: zeigt vor dem Start „noch 18 min – bis 09:00“; liegt die Uhrzeit heute schon zurück, läuft der Countdown bis morgen (mit Hinweis)
 - **Mehrere Timer gleichzeitig**, je mit Pause / Weiter / +1 min / Stopp, großer Anzeige mit Fortschrittsring
 - **Benachrichtigung** pro Timer mit Live-Countdown und Buttons, auch auf dem Sperrbildschirm
