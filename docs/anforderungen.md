@@ -72,7 +72,7 @@ Prioritäten: **MVP** = erste Version · **v1.1** = kurz danach · **Später** =
 ## 7. Weitere Feature-Ideen
 
 **v1.1**
-- **Homescreen-Widget** mit 3–4 Lieblings-Presets ⏳
+- **Homescreen-Widget** ✅ – laufende Timer mit Restzeit + frei wählbare Presets (Auswahl beim Platzieren), größenveränderbar
 - **App-Shortcuts** (lange auf das App-Icon drücken → Tee-Timer) ⏳
 - **Quick-Settings-Kachel** in der Benachrichtigungsleiste ⏳
 - **Verlauf**: zuletzt genutzte Timer, Neustart mit einem Tipp ⏳

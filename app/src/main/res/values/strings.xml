@@ -109,4 +109,13 @@
     <string name="perm_exact">Exakte Alarme sind nicht erlaubt – Timer könnten zu spät klingeln.</string>
     <string name="about">Über</string>
     <string name="about_text">Timer %1$s · offline, werbefrei, ohne Tracking.</string>
+
+    <!-- Widget -->
+    <string name="widget_label">Timer-Presets</string>
+    <string name="widget_desc">Laufende Timer und deine Lieblings-Presets – ein Tipp startet</string>
+    <string name="widget_empty">Keine Presets ausgewählt – tippen zum Einrichten</string>
+    <string name="widget_expired">abgelaufen</string>
+    <string name="widget_config_title">Widget einrichten</string>
+    <string name="widget_config_hint">Welche Presets soll das Widget zeigen? Die Reihenfolge entspricht der in der App. Passen nicht alle hinein, zieh das Widget größer.</string>
+    <string name="widget_config_done">Fertig (%1$d ausgewählt)</string>
 </resources>

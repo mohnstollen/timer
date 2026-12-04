@@ -136,6 +136,18 @@ object Json {
         }
     }
 
+    fun widgetsToJson(map: Map<Int, List<Long>>): String = JSONObject().apply {
+        map.forEach { (id, presets) -> put(id.toString(), JSONArray(presets)) }
+    }.toString()
+
+    fun widgetsFromJson(s: String): Map<Int, List<Long>> {
+        val o = JSONObject(s)
+        return o.keys().asSequence().associate { key ->
+            val arr = o.getJSONArray(key)
+            key.toInt() to (0 until arr.length()).map { arr.getLong(it) }
+        }
+    }
+
     private fun JSONObject.optStringOrNull(key: String): String? =
         if (has(key) && !isNull(key)) getString(key) else null
 }

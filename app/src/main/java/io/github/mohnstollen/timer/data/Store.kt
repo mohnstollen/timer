@@ -3,6 +3,7 @@ package io.github.mohnstollen.timer.data
 import android.content.Context
 import android.content.SharedPreferences
 import android.util.Log
+import io.github.mohnstollen.timer.widget.TimerWidgetProvider
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -16,6 +17,7 @@ class Store private constructor(context: Context) {
     private val prefs: SharedPreferences =
         context.applicationContext.getSharedPreferences("timer_state", Context.MODE_PRIVATE)
     private val lock = Any()
+    private val appContext = context.applicationContext
 
     private val _presets = MutableStateFlow(load("presets", emptyList(), Json::presetsFromJson))
     private val _timers = MutableStateFlow(load("timers", emptyList(), Json::timersFromJson))
@@ -65,6 +67,7 @@ class Store private constructor(context: Context) {
         val next = transform(_presets.value)
         prefs.edit().putString("presets", Json.presetsToJson(next)).commit()
         _presets.value = next
+        TimerWidgetProvider.updateAll(appContext)
     }
 
     fun savePreset(p: Preset) = updatePresets { list ->
@@ -108,6 +111,20 @@ class Store private constructor(context: Context) {
         prefs.edit().putString("stats", Json.statsToJson(next)).commit()
         _stats.value = next
     }
+
+    // --- Widgets: welche Presets zeigt welches Widget ---
+
+    fun widgetPresets(widgetId: Int): List<Long>? = synchronized(lock) {
+        loadWidgets()[widgetId]
+    }
+
+    fun setWidgetPresets(widgetId: Int, presetIds: List<Long>?) = synchronized(lock) {
+        val all = loadWidgets().toMutableMap()
+        if (presetIds == null) all.remove(widgetId) else all[widgetId] = presetIds
+        prefs.edit().putString("widgets", Json.widgetsToJson(all)).commit()
+    }
+
+    private fun loadWidgets(): Map<Int, List<Long>> = load("widgets", emptyMap(), Json::widgetsFromJson)
 
     companion object {
         @Volatile

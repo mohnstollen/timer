@@ -10,6 +10,10 @@ einem Neustart zuverlässig klingelt. Komplett offline, ohne Tracking und ohne A
 <img src="docs/screenshots/until.png" width="200">
 <img src="docs/screenshots/pomodoro.png" width="200">
 </p>
+<p>
+<img src="docs/screenshots/widget_large.png" width="300">
+<img src="docs/screenshots/widget_small.png" width="250">
+</p>
 
 Anforderungen und Umsetzungsstand: [docs/anforderungen.md](docs/anforderungen.md)
 
@@ -22,6 +26,7 @@ Anforderungen und Umsetzungsstand: [docs/anforderungen.md](docs/anforderungen.md
 - **Benachrichtigung** pro Timer mit Live-Countdown und Buttons, auch auf dem Sperrbildschirm
 - **Alarm**: exakt per `setAlarmClock()`, Vollbild über dem Sperrbildschirm, Ton über die Wecker-Lautstärke, Stopp / +1 / +5 min, automatisches Beenden nach X Minuten; System-Töne oder eigene Audiodatei
 - **Pomodoro**: Arbeit / kurze Pause / lange Pause nach n Runden (alles einstellbar), automatischer Übergang oder mit Bestätigung, „Pomodoro 3/4“, Tagesstatistik
+- **Homescreen-Widget**: laufende Timer mit Live-Restzeit, darunter die beim Platzieren gewählten Presets als Kacheln (ein Tipp startet); frei in der Größe ziehbar, je nach Größe mehr oder weniger Kacheln. Mehrere Widgets mit unterschiedlicher Auswahl möglich; ab Android 12 per langem Drücken neu einrichtbar
 - Material You und Dark Mode nach Systemeinstellung
 
 ## Installation (Sideload)
@@ -93,6 +98,7 @@ Screenshots der Bildschirme (Robolectric, landen in `app/build/screenshots`):
 | `alarm/AlarmScheduler.kt` | `AlarmManager.setAlarmClock()` |
 | `alarm/AlarmService.kt` | Foreground-Service, nur während es klingelt (Ton über Alarm-Kanal, Vibration, Auto-Stopp) |
 | `alarm/Receivers.kt` | Ablauf, Benachrichtigungs-Buttons, Neustart/Update/Zeitänderung |
+| `widget/` | Homescreen-Widget (RemoteViews, Chronometer für die Restzeit) und Einrichtungs-Dialog |
 | `AlarmActivity.kt` | Vollbild-Alarm über dem Sperrbildschirm |
 | `ui/` | Compose-Oberfläche |
 

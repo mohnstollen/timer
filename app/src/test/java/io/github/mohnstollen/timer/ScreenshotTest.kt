@@ -119,6 +119,19 @@ class ScreenshotTest {
     }
 
     @Test
+    fun widgetConfig() {
+        val store = Store.get(app)
+        compose.setContent {
+            TimerTheme {
+                io.github.mohnstollen.timer.widget.WidgetConfigContent(
+                    store.presets.value, store.presets.value.take(2).map { it.id }, {}, {},
+                )
+            }
+        }
+        shot("widget_config")
+    }
+
+    @Test
     fun editor() {
         compose.setContent { TimerTheme { PresetEditorScreen(1, {}) } }
         shot("editor")
