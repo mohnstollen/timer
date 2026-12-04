@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Timer</string>
+
+    <!-- Allgemein -->
+    <string name="start">Start</string>
+    <string name="stop">Stopp</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Weiter</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="save">Speichern</string>
+    <string name="delete">Löschen</string>
+    <string name="ok">OK</string>
+    <string name="back">Zurück</string>
+    <string name="open">Öffnen</string>
+    <string name="allow">Erlauben</string>
+    <string name="plus_1">+1</string>
+    <string name="plus_5">+5</string>
+    <string name="plus_1_min">+1 min</string>
+    <string name="plus_5_min">+5 min</string>
+    <string name="hours">Stunden</string>
+    <string name="minutes">Minuten</string>
+    <string name="name">Name</string>
+    <string name="name_optional">Name (optional)</string>
+    <string name="settings">Einstellungen</string>
+
+    <!-- Startbildschirm -->
+    <string name="running">Läuft</string>
+    <string name="presets">Presets</string>
+    <string name="new_preset">Neues Preset</string>
+    <string name="edit_preset">Preset bearbeiten</string>
+    <string name="edit_presets">Presets bearbeiten</string>
+    <string name="quick_timer">Schnell</string>
+    <string name="until_time">Bis Uhrzeit</string>
+    <string name="hint_long_press">Tippen startet den Timer, lange drücken zum Bearbeiten.</string>
+    <string name="hint_reorder">Am Griff rechts ziehen, um die Reihenfolge zu ändern. Tippen zum Bearbeiten.</string>
+    <string name="drag">Verschieben</string>
+    <string name="paused">Pausiert</string>
+
+    <!-- Preset-Editor -->
+    <string name="emoji_optional">Emoji (optional)</string>
+    <string name="color">Farbe</string>
+    <string name="vibration">Vibration</string>
+    <string name="sound">Ton</string>
+    <string name="sound_default">Standard-Ton</string>
+    <string name="sound_system">System-Ton wählen …</string>
+    <string name="sound_file">Eigene Datei wählen …</string>
+    <string name="delete_preset_q">„%1$s“ löschen?</string>
+
+    <!-- Bis Uhrzeit -->
+    <string name="until_preview">noch %1$s – bis %2$s</string>
+    <string name="until_tomorrow_hint">%1$s ist heute schon vorbei. Der Countdown läuft bis morgen, %2$s.</string>
+    <string name="until_label">bis %1$s</string>
+    <string name="until_day_time">bis %1$s %2$s</string>
+    <string name="name_optional_until">Name (optional, z. B. Bus, Meeting)</string>
+
+    <!-- Pomodoro -->
+    <string name="pomodoro">Pomodoro</string>
+    <string name="pomodoro_title">Pomodoro %1$d/%2$d · %3$s</string>
+    <string name="phase_work">Arbeit</string>
+    <string name="phase_short_break">Kurze Pause</string>
+    <string name="phase_long_break">Lange Pause</string>
+    <string name="pomodoro_start">Pomodoro starten</string>
+    <string name="pomodoro_next">Nächste Phase starten</string>
+    <string name="pomodoro_end">Beenden</string>
+    <string name="pomodoro_phase_done">Phase beendet</string>
+    <string name="pomodoro_phase_over">Pomodoro: Phase vorbei</string>
+    <string name="pomodoro_now">Jetzt: %1$s</string>
+    <string name="pomodoro_work">Arbeit</string>
+    <string name="pomodoro_short">Kurze Pause</string>
+    <string name="pomodoro_long">Lange Pause</string>
+    <string name="pomodoro_rounds">Runden bis lange Pause</string>
+    <string name="pomodoro_auto">Nächste Phase automatisch</string>
+    <string name="pomodoro_auto_on">Die nächste Phase startet sofort, der Alarm klingelt kurz.</string>
+    <string name="pomodoro_auto_off">Nach jeder Phase wartet der Timer auf deine Bestätigung.</string>
+    <string name="stats_today">Heute</string>
+    <string name="stats_line">%1$d × Pomodoro · %2$s Fokus</string>
+
+    <!-- Alarm & Benachrichtigungen -->
+    <string name="timer_done">%1$s ist abgelaufen</string>
+    <string name="n_timers_done">%1$d Timer abgelaufen</string>
+    <string name="expired_at">abgelaufen um %1$s</string>
+    <string name="missed_text">Abgelaufen um %1$s – Alarm wurde automatisch beendet.</string>
+    <string name="stop_all">Alle stoppen</string>
+    <string name="notif_until">bis %1$s</string>
+    <string name="notif_paused">Pausiert – noch %1$s</string>
+    <string name="channel_running">Laufende Timer</string>
+    <string name="channel_running_desc">Restzeit und Steuerung laufender Timer</string>
+    <string name="channel_alarm">Alarm</string>
+    <string name="channel_alarm_desc">Klingelt, wenn ein Timer abläuft</string>
+    <string name="channel_info">Hinweise</string>
+
+    <!-- Einstellungen -->
+    <string name="alarm">Alarm</string>
+    <string name="default_sound_desc">Wird verwendet, wenn ein Preset keinen eigenen Ton hat. Der Ton läuft über die Wecker-Lautstärke.</string>
+    <string name="auto_stop">Klingeln automatisch beenden</string>
+    <string name="never">nie</string>
+    <string name="after_min">nach %1$d min</string>
+    <string name="permissions">Berechtigungen</string>
+    <string name="perm_row_notifications">Benachrichtigungen</string>
+    <string name="perm_row_fullscreen">Vollbild-Alarm auf dem Sperrbildschirm</string>
+    <string name="perm_row_exact">Exakte Alarme</string>
+    <string name="granted">erlaubt</string>
+    <string name="not_granted">nicht erlaubt</string>
+    <string name="perm_notifications">Ohne Benachrichtigungen siehst du laufende Timer nicht in der Leiste.</string>
+    <string name="perm_fullscreen">Der Vollbild-Alarm auf dem Sperrbildschirm ist nicht erlaubt.</string>
+    <string name="perm_exact">Exakte Alarme sind nicht erlaubt – Timer könnten zu spät klingeln.</string>
+    <string name="about">Über</string>
+    <string name="about_text">Timer %1$s · offline, werbefrei, ohne Tracking.</string>
+</resources>
