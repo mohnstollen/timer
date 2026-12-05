@@ -13,6 +13,7 @@ import io.github.mohnstollen.timer.data.TimerKind
 import io.github.mohnstollen.timer.data.TimerState
 import io.github.mohnstollen.timer.logic.Pomodoro
 import io.github.mohnstollen.timer.logic.TimeCalc
+import io.github.mohnstollen.timer.widget.TimerWidgetProvider
 
 /**
  * Alle Zustandsänderungen an laufenden Timern laufen hier durch. Nach jeder Änderung gleicht
@@ -240,6 +241,9 @@ object TimerEngine {
         // Benachrichtigungen pro Timer
         for (o in old) if (o.id !in newById) Notifier.cancelTimer(app, o.id)
         for (n in new) if (force || oldById[n.id] != n) Notifier.showTimer(app, n)
+
+        // Widgets (Restzeit zählt der Chronometer im Widget selbst herunter)
+        if (force || old != new) TimerWidgetProvider.updateAll(app)
 
         // Klingeln
         val ringingNow = new.any { it.ringing }

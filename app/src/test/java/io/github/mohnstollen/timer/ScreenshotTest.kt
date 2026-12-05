@@ -12,6 +12,9 @@ import io.github.mohnstollen.timer.data.Store
 import io.github.mohnstollen.timer.ui.screens.HomeScreen
 import io.github.mohnstollen.timer.ui.screens.PomodoroScreen
 import io.github.mohnstollen.timer.ui.screens.PresetEditorScreen
+import io.github.mohnstollen.timer.ui.screens.QuickTimerContent
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import io.github.mohnstollen.timer.ui.screens.TimerDetailScreen
 import io.github.mohnstollen.timer.ui.screens.UntilTimeScreen
 import io.github.mohnstollen.timer.ui.theme.TimerTheme
@@ -99,6 +102,33 @@ class ScreenshotTest {
         Store.get(app).addPomodoro(io.github.mohnstollen.timer.logic.TimeCalc.dayKey(System.currentTimeMillis()), 25)
         compose.setContent { TimerTheme { PomodoroScreen({}, {}) } }
         shot("pomodoro")
+    }
+
+    @Test
+    fun quickTimer() {
+        compose.setContent {
+            TimerTheme {
+                androidx.compose.material3.Surface {
+                    androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(24.dp)) {
+                        QuickTimerContent(0, 25, "", { _, _ -> }, {})
+                    }
+                }
+            }
+        }
+        shot("quick_timer")
+    }
+
+    @Test
+    fun widgetConfig() {
+        val store = Store.get(app)
+        compose.setContent {
+            TimerTheme {
+                io.github.mohnstollen.timer.widget.WidgetConfigContent(
+                    store.presets.value, store.presets.value.take(2).map { it.id }, {}, {},
+                )
+            }
+        }
+        shot("widget_config")
     }
 
     @Test

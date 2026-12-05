@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_bg">#F2FFFBFF</color>
+    <color name="widget_text">#DD000000</color>
+    <color name="widget_text_secondary">#99000000</color>
+    <color name="widget_alert">#FFB3261E</color>
+    <color name="widget_tile_default">#FFE7BEAD</color>
+    <dimen name="widget_radius">20dp</dimen>
+</resources>

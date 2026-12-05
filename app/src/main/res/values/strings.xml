@@ -31,6 +31,8 @@
     <string name="edit_preset">Preset bearbeiten</string>
     <string name="edit_presets">Presets bearbeiten</string>
     <string name="quick_timer">Schnell</string>
+    <string name="quick_preview">Timer über %1$s</string>
+    <string name="quick_zero">Dauer wählen</string>
     <string name="until_time">Bis Uhrzeit</string>
     <string name="hint_long_press">Tippen startet den Timer, lange drücken zum Bearbeiten.</string>
     <string name="hint_reorder">Am Griff rechts ziehen, um die Reihenfolge zu ändern. Tippen zum Bearbeiten.</string>
@@ -107,4 +109,13 @@
     <string name="perm_exact">Exakte Alarme sind nicht erlaubt – Timer könnten zu spät klingeln.</string>
     <string name="about">Über</string>
     <string name="about_text">Timer %1$s · offline, werbefrei, ohne Tracking.</string>
+
+    <!-- Widget -->
+    <string name="widget_label">Timer-Presets</string>
+    <string name="widget_desc">Laufende Timer und deine Lieblings-Presets – ein Tipp startet</string>
+    <string name="widget_empty">Keine Presets ausgewählt – tippen zum Einrichten</string>
+    <string name="widget_expired">abgelaufen</string>
+    <string name="widget_config_title">Widget einrichten</string>
+    <string name="widget_config_hint">Welche Presets soll das Widget zeigen? Die Reihenfolge entspricht der in der App. Passen nicht alle hinein, zieh das Widget größer.</string>
+    <string name="widget_config_done">Fertig (%1$d ausgewählt)</string>
 </resources>

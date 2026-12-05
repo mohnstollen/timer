@@ -47,6 +47,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -58,6 +59,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -68,10 +70,9 @@ import io.github.mohnstollen.timer.alarm.TimerEngine
 import io.github.mohnstollen.timer.data.Preset
 import io.github.mohnstollen.timer.data.Store
 import io.github.mohnstollen.timer.logic.TimeCalc
-import io.github.mohnstollen.timer.ui.HourMinuteInput
+import io.github.mohnstollen.timer.ui.DurationWheels
 import io.github.mohnstollen.timer.ui.onColor
 import io.github.mohnstollen.timer.ui.rememberNow
-import io.github.mohnstollen.timer.ui.totalMinutes
 
 @Composable
 fun HomeScreen(
@@ -209,24 +210,15 @@ private fun PresetTile(p: Preset, onStart: () -> Unit, onEdit: () -> Unit) {
 @Composable
 private fun QuickTimerDialog(onDismiss: () -> Unit) {
     val ctx = LocalContext.current
-    var h by rememberSaveable { mutableStateOf("") }
-    var m by rememberSaveable { mutableStateOf("5") }
+    var h by rememberSaveable { mutableIntStateOf(0) }
+    var m by rememberSaveable { mutableIntStateOf(5) }
     var name by rememberSaveable { mutableStateOf("") }
-    val total = totalMinutes(h, m)
+    val total = h * 60 + m
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.quick_timer)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                HourMinuteInput(h, m, { h = it }, { m = it })
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it.take(40) },
-                    label = { Text(stringResource(R.string.name_optional)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
+            QuickTimerContent(h, m, name, { nh, nm -> h = nh; m = nm }, { name = it })
         },
         confirmButton = {
             TextButton(enabled = total > 0, onClick = {
@@ -241,6 +233,38 @@ private fun QuickTimerDialog(onDismiss: () -> Unit) {
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
+}
+
+/** Inhalt des Schnell-Timer-Dialogs: Scrollräder für Stunden/Minuten und optionaler Name. */
+@Composable
+fun QuickTimerContent(
+    hours: Int,
+    minutes: Int,
+    name: String,
+    onDuration: (Int, Int) -> Unit,
+    onName: (String) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        DurationWheels(hours, minutes, onDuration, Modifier.fillMaxWidth())
+        Text(
+            if (hours * 60 + minutes > 0) {
+                stringResource(R.string.quick_preview, TimeCalc.minutesLabel(hours * 60 + minutes))
+            } else {
+                stringResource(R.string.quick_zero)
+            },
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center,
+        )
+        OutlinedTextField(
+            value = name,
+            onValueChange = { onName(it.take(40)) },
+            label = { Text(stringResource(R.string.name_optional)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
 }
 
 /** Hinweise, falls Berechtigungen fehlen, die für einen zuverlässigen Alarm nötig sind. */
