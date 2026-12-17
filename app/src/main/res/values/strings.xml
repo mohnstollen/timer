@@ -118,4 +118,17 @@
     <string name="widget_config_title">Widget einrichten</string>
     <string name="widget_config_hint">Welche Presets soll das Widget zeigen? Die Reihenfolge entspricht der in der App. Passen nicht alle hinein, zieh das Widget größer.</string>
     <string name="widget_config_done">Fertig (%1$d ausgewählt)</string>
+    <string name="widget_preview_timer1">🍵 Tee</string>
+    <string name="widget_preview_timer2">🍅 Pomodoro 2/4 · Arbeit</string>
+    <string name="widget_preview_tea">Tee</string>
+    <string name="widget_preview_10">10 Minuten</string>
+    <string name="widget_preview_eggs">Eier</string>
+    <string name="widget_preview_pizza">Pizza</string>
+    <string name="widget_preview_pasta">Nudeln</string>
+    <string name="widget_preview_3min" translatable="false">3 min</string>
+    <string name="widget_preview_7min" translatable="false">7 min</string>
+    <string name="widget_preview_9min" translatable="false">9 min</string>
+    <string name="widget_preview_10min" translatable="false">10 min</string>
+    <string name="widget_preview_12min" translatable="false">12 min</string>
+    <string name="widget_preview_25min" translatable="false">25 min</string>
 </resources>
