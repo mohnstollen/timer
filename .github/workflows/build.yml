@@ -23,6 +23,39 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # Robolectric lädt sonst zur Testzeit ein ~150-MB-Android-JAR von Maven Central,
+      # was dort gelegentlich mit HTTP 429 abbricht. Version passend zu Robolectric 4.16 / SDK 34.
+      - name: Robolectric-Laufzeit vorab laden
+        id: robo
+        env:
+          JAR: android-all-instrumented-14-robolectric-10818077-i7.jar
+        run: |
+          echo "dir=$HOME/robolectric-deps" >> "$GITHUB_OUTPUT"
+          echo "jar=$JAR" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v4
+        with:
+          path: ${{ steps.robo.outputs.dir }}
+          key: robolectric-${{ steps.robo.outputs.jar }}
+
+      - name: Robolectric-JAR herunterladen (falls nicht im Cache)
+        env:
+          DIR: ${{ steps.robo.outputs.dir }}
+          JAR: ${{ steps.robo.outputs.jar }}
+        run: |
+          mkdir -p "$DIR"
+          if [ ! -s "$DIR/$JAR" ]; then
+            P=org/robolectric/android-all-instrumented/14-robolectric-10818077-i7/$JAR
+            for i in 1 2 3 4 5; do
+              for M in https://maven-central.storage-download.googleapis.com/maven2 https://repo1.maven.org/maven2; do
+                curl -sSfL -o "$DIR/$JAR" "$M/$P" && break 2
+              done
+              sleep $((i * 15))
+            done
+          fi
+          ls -la "$DIR"
+          echo "ROBOLECTRIC_DEPS_DIR=$DIR" >> "$GITHUB_ENV"
+
       - name: Signatur-Schlüssel aus Secrets holen (optional)
         env:
           KEYSTORE_BASE64: ${{ secrets.TIMER_KEYSTORE_BASE64 }}

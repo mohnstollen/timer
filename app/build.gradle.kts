@@ -60,6 +60,7 @@ android {
         unitTests.isIncludeAndroidResources = true
         unitTests.all { test ->
             System.getProperty("screenshots")?.let { test.systemProperty("screenshots", it) }
+            System.getProperty("widgetPreviewOut")?.let { test.systemProperty("widgetPreviewOut", it) }
             // Lokal ohne Netz: vorab geladenes android-all-JAR verwenden
             System.getenv("ROBOLECTRIC_DEPS_DIR")?.let {
                 test.systemProperty("robolectric.offline", "true")
