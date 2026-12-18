@@ -58,7 +58,7 @@ jobs:
 
       - name: Signatur-Schlüssel aus Secrets holen (Pflicht für Releases)
         env:
-          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE }}
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
@@ -66,7 +66,7 @@ jobs:
           elif [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             # Ein Release mit Debug-Schlüssel landete im F-Droid-Repo, und das nächste
             # Update ließe sich nicht mehr drüberinstallieren – also lieber abbrechen.
-            echo "::error::Kein Signatur-Schlüssel hinterlegt (Secret ANDROID_KEYSTORE) – Release abgebrochen. Siehe README, „Eigener Signatur-Schlüssel“."
+            echo "::error::Kein Signatur-Schlüssel hinterlegt (Secret ANDROID_KEYSTORE_BASE64) – Release abgebrochen. Siehe README, „Eigener Signatur-Schlüssel“."
             exit 1
           else
             echo "::warning::Kein Signatur-Schlüssel hinterlegt – APK wird mit Debug-Schlüssel signiert (nur zum Testen; Updates lassen sich nicht drüberinstallieren)."

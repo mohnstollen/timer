@@ -73,11 +73,11 @@ Einmalig einrichten, etwa 10 Minuten. Voraussetzungen: Java (für `keytool`) und
    ```
 2. Schlüssel als Secret hinterlegen, unter Linux:
    ```bash
-   base64 -w0 timer.jks | gh secret set ANDROID_KEYSTORE --repo mohnstollen/timer
+   base64 -w0 timer.jks | gh secret set ANDROID_KEYSTORE_BASE64 --repo mohnstollen/timer
    ```
    Auf dem Mac stattdessen:
    ```bash
-   base64 -i timer.jks | gh secret set ANDROID_KEYSTORE --repo mohnstollen/timer
+   base64 -i timer.jks | gh secret set ANDROID_KEYSTORE_BASE64 --repo mohnstollen/timer
    ```
 3. Passwort und Alias hinterlegen. Die ersten beiden Befehle fragen jeweils nach dem Passwort
    aus Schritt 1, beide Male dasselbe:
