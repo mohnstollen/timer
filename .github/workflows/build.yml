@@ -91,3 +91,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/*.apk --title "$GITHUB_REF_NAME" --generate-notes
+
+      # Optional: eigenes F-Droid-Repo (mohnstollen/fdroid) sofort neu bauen lassen,
+      # statt bis zu 3 Stunden auf den nächsten Zeitplan-Lauf zu warten.
+      - name: F-Droid-Repo aktualisieren (nur bei Tags v*, falls Token hinterlegt)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.FDROID_REPO_TOKEN }}
+        run: |
+          if [ -n "$GH_TOKEN" ]; then
+            gh api repos/mohnstollen/fdroid/dispatches -f event_type=app-release
+          else
+            echo "Kein FDROID_REPO_TOKEN – das F-Droid-Repo holt das Release beim nächsten Lauf (alle 3 Stunden)."
+          fi

@@ -29,6 +29,16 @@ Anforderungen und Umsetzungsstand: [docs/anforderungen.md](docs/anforderungen.md
 - **Homescreen-Widget**: laufende Timer mit Live-Restzeit, darunter die beim Platzieren gewählten Presets als Kacheln (ein Tipp startet); frei in der Größe ziehbar, je nach Größe mehr oder weniger Kacheln. Mehrere Widgets mit unterschiedlicher Auswahl möglich; ab Android 12 per langem Drücken neu einrichtbar
 - Material You und Dark Mode nach Systemeinstellung
 
+## Installation über F-Droid
+
+Die App steht im eigenen F-Droid-Repo [mohnstollen/fdroid](https://github.com/mohnstollen/fdroid)
+(Adresse: `https://mohnstollen.github.io/fdroid/repo`). Das Repo übernimmt die APK aus jedem
+GitHub-Release (`timer-*.apk`), das Icon kommt aus [`fdroid/timer-icon.png`](fdroid/timer-icon.png).
+Damit Updates über F-Droid klappen, muss jedes Release mit dem festen Release-Schlüssel signiert
+sein (siehe unten). Ist im Repo das Secret `FDROID_REPO_TOKEN` hinterlegt (Fine-grained Token
+nur für `mohnstollen/fdroid`, *Contents: Read and write*), stößt der Release-Workflow das
+F-Droid-Repo sofort an; sonst kommt das Update beim nächsten Lauf (alle 3 Stunden).
+
 ## Installation (Sideload)
 
 1. In GitHub unter **Actions → Build** den letzten Lauf öffnen und das Artefakt `timer-apk` herunterladen
