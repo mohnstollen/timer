@@ -29,6 +29,16 @@ Anforderungen und Umsetzungsstand: [docs/anforderungen.md](docs/anforderungen.md
 - **Homescreen-Widget**: laufende Timer mit Live-Restzeit, darunter die beim Platzieren gewählten Presets als Kacheln (ein Tipp startet); frei in der Größe ziehbar, je nach Größe mehr oder weniger Kacheln. Mehrere Widgets mit unterschiedlicher Auswahl möglich; ab Android 12 per langem Drücken neu einrichtbar
 - Material You und Dark Mode nach Systemeinstellung
 
+## Installation über F-Droid
+
+Die App steht im eigenen F-Droid-Repo [mohnstollen/fdroid](https://github.com/mohnstollen/fdroid)
+(Adresse: `https://mohnstollen.github.io/fdroid/repo`). Das Repo übernimmt die APK aus jedem
+GitHub-Release (`timer-*.apk`), das Icon kommt aus [`fdroid/timer-icon.png`](fdroid/timer-icon.png).
+Damit Updates über F-Droid klappen, muss jedes Release mit dem festen Release-Schlüssel signiert
+sein (siehe unten). Ist im Repo das Secret `FDROID_REPO_TOKEN` hinterlegt (Fine-grained Token
+nur für `mohnstollen/fdroid`, *Contents: Read and write*), stößt der Release-Workflow das
+F-Droid-Repo sofort an; sonst kommt das Update beim nächsten Lauf (alle 3 Stunden).
+
 ## Installation (Sideload)
 
 1. In GitHub unter **Actions → Build** den letzten Lauf öffnen und das Artefakt `timer-apk` herunterladen
@@ -47,30 +57,45 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-### Eigener Signatur-Schlüssel (empfohlen)
+### Eigener Signatur-Schlüssel (Pflicht für Releases)
 
-Android installiert ein Update nur, wenn es mit demselben Schlüssel signiert ist. Ohne eigenen Schlüssel
-signiert jeder CI-Lauf mit einem neuen Debug-Schlüssel – dann muss die App vor jedem Update
-deinstalliert werden (Presets gehen dabei verloren). Einmalig einrichten:
+Android installiert ein Update nur, wenn es mit demselben Schlüssel signiert ist. Ohne eigenen
+Schlüssel signiert jeder CI-Lauf mit einem neuen Debug-Schlüssel, dann lässt sich kein Update
+drüberinstallieren. Ein Release (Tag `v*`) bricht deshalb ab, wenn kein Schlüssel hinterlegt ist.
 
-```bash
-keytool -genkeypair -v -keystore timer-release.jks -alias timer -keyalg RSA -keysize 4096 -validity 36500
-```
+Einmalig einrichten, etwa 10 Minuten. Voraussetzungen: Java (für `keytool`) und die GitHub-CLI
+`gh`, angemeldet mit `gh auth login`.
 
-```bash
-base64 -w0 timer-release.jks
-```
+1. Schlüssel erzeugen. `keytool` fragt nach einem Passwort und nach Name/Ort. Name und Ort sind
+   egal, das Passwort musst du dir merken.
+   ```bash
+   keytool -genkeypair -v -keystore timer.jks -alias timer -keyalg RSA -keysize 4096 -validity 20000
+   ```
+2. Schlüssel als Secret hinterlegen, unter Linux:
+   ```bash
+   base64 -w0 timer.jks | gh secret set ANDROID_KEYSTORE_BASE64 --repo mohnstollen/timer
+   ```
+   Auf dem Mac stattdessen:
+   ```bash
+   base64 -i timer.jks | gh secret set ANDROID_KEYSTORE_BASE64 --repo mohnstollen/timer
+   ```
+3. Passwort und Alias hinterlegen. Die ersten beiden Befehle fragen jeweils nach dem Passwort
+   aus Schritt 1, beide Male dasselbe:
+   ```bash
+   gh secret set ANDROID_KEYSTORE_PASSWORD --repo mohnstollen/timer
+   ```
+   ```bash
+   gh secret set ANDROID_KEY_PASSWORD --repo mohnstollen/timer
+   ```
+   ```bash
+   gh secret set ANDROID_KEY_ALIAS --repo mohnstollen/timer --body timer
+   ```
+4. Release anstoßen, z. B. mit Tag `v1.0.0` (siehe oben).
 
-Dann im Repo unter **Settings → Secrets and variables → Actions** anlegen:
-
-| Secret | Inhalt |
-|---|---|
-| `TIMER_KEYSTORE_BASE64` | Ausgabe von `base64 -w0 …` |
-| `TIMER_KEYSTORE_PASSWORD` | Keystore-Passwort |
-| `TIMER_KEY_ALIAS` | `timer` |
-| `TIMER_KEY_PASSWORD` | Schlüssel-Passwort |
-
-Die `.jks`-Datei gut aufheben und **nicht** ins Repo committen (steht in `.gitignore`).
+`timer.jks` und das Passwort gut aufheben, z. B. im Passwortmanager und als Backup. Ohne sie lässt
+sich die installierte App nie wieder aktualisieren. Die Datei **nicht** ins Repo committen (steht
+in `.gitignore`). Wer vorher eine Debug-APK installiert hatte, muss beim Wechsel auf die signierte
+Release-APK ein letztes Mal deinstallieren (die Presets gehen dabei verloren).
 
 ## Lokal bauen
 

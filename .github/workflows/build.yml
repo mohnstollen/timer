@@ -56,22 +56,27 @@ jobs:
           ls -la "$DIR"
           echo "ROBOLECTRIC_DEPS_DIR=$DIR" >> "$GITHUB_ENV"
 
-      - name: Signatur-Schlüssel aus Secrets holen (optional)
+      - name: Signatur-Schlüssel aus Secrets holen (Pflicht für Releases)
         env:
-          KEYSTORE_BASE64: ${{ secrets.TIMER_KEYSTORE_BASE64 }}
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-            echo "TIMER_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          elif [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            # Ein Release mit Debug-Schlüssel landete im F-Droid-Repo, und das nächste
+            # Update ließe sich nicht mehr drüberinstallieren – also lieber abbrechen.
+            echo "::error::Kein Signatur-Schlüssel hinterlegt (Secret ANDROID_KEYSTORE_BASE64) – Release abgebrochen. Siehe README, „Eigener Signatur-Schlüssel“."
+            exit 1
           else
-            echo "::warning::Kein Signatur-Schlüssel hinterlegt – Release wird mit Debug-Schlüssel signiert (Updates per Sideload nur zwischen Builds desselben Runners möglich)."
+            echo "::warning::Kein Signatur-Schlüssel hinterlegt – APK wird mit Debug-Schlüssel signiert (nur zum Testen; Updates lassen sich nicht drüberinstallieren)."
           fi
 
       - name: Tests und Build
         env:
-          TIMER_KEYSTORE_PASSWORD: ${{ secrets.TIMER_KEYSTORE_PASSWORD }}
-          TIMER_KEY_ALIAS: ${{ secrets.TIMER_KEY_ALIAS }}
-          TIMER_KEY_PASSWORD: ${{ secrets.TIMER_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: ./gradlew testDebugUnitTest assembleRelease
 
       - name: APK umbenennen
@@ -91,3 +96,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/*.apk --title "$GITHUB_REF_NAME" --generate-notes
+
+      # Optional: eigenes F-Droid-Repo (mohnstollen/fdroid) sofort neu bauen lassen,
+      # statt bis zu 3 Stunden auf den nächsten Zeitplan-Lauf zu warten.
+      - name: F-Droid-Repo aktualisieren (nur bei Tags v*, falls Token hinterlegt)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.FDROID_REPO_TOKEN }}
+        run: |
+          if [ -n "$GH_TOKEN" ]; then
+            gh api repos/mohnstollen/fdroid/dispatches -f event_type=app-release
+          else
+            echo "Kein FDROID_REPO_TOKEN – das F-Droid-Repo holt das Release beim nächsten Lauf (alle 3 Stunden)."
+          fi
