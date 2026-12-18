@@ -5,8 +5,8 @@ plugins {
 }
 
 // Signatur für Release-Builds kommt aus Umgebungsvariablen (GitHub-Secrets).
-// Fehlen sie, wird das Release mit dem Debug-Schlüssel signiert.
-val releaseKeystore = System.getenv("TIMER_KEYSTORE_FILE")
+// Fehlen sie, wird mit dem Debug-Schlüssel signiert (nur zum Testen; Tag-Releases brechen in der CI ab).
+val releaseKeystore = System.getenv("ANDROID_KEYSTORE_FILE")
 
 android {
     namespace = "io.github.mohnstollen.timer"
@@ -24,9 +24,9 @@ android {
         if (releaseKeystore != null) {
             create("release") {
                 storeFile = file(releaseKeystore)
-                storePassword = System.getenv("TIMER_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("TIMER_KEY_ALIAS")
-                keyPassword = System.getenv("TIMER_KEY_PASSWORD")
+                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
             }
         }
     }
