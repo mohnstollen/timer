@@ -18,7 +18,7 @@ Prioritäten: **MVP** = erste Version · **v1.1** = kurz danach · **Später** =
 
 | Nr. | Anforderung | Stand |
 |---|---|---|
-| P1 | Preset anlegen, bearbeiten, löschen: **Name**, **Dauer** (h/min, keine Sekunden), optional **Farbe/Emoji** | ✅ |
+| P1 | Preset anlegen, bearbeiten, löschen: **Name**, **Dauer** (h/min per Scrollrad, keine Sekunden), optional **Farbe/Emoji** | ✅ |
 | P2 | Startbildschirm zeigt alle Presets als Kacheln: **ein Tipp startet den Timer** | ✅ |
 | P3 | Reihenfolge per Drag & Drop änderbar | ✅ |
 | P4 | Mitgelieferte Standard-Presets: 3 min Tee · 10 min · 25 min Pomodoro | ✅ |

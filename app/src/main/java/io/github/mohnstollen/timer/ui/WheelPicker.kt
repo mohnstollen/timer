@@ -121,13 +121,14 @@ fun WheelPicker(
 
 private const val LOOP_REPEATS = 1000
 
-/** Zwei Scrollräder für Stunden (0–23) und Minuten (0–59, endlos). */
+/** Zwei Scrollräder für Stunden (0–[maxHours]) und Minuten (0–59, endlos). */
 @Composable
 fun DurationWheels(
     hours: Int,
     minutes: Int,
     onChange: (hours: Int, minutes: Int) -> Unit,
     modifier: Modifier = Modifier,
+    maxHours: Int = 23,
 ) {
     val h by rememberUpdatedState(hours)
     val m by rememberUpdatedState(minutes)
@@ -139,7 +140,7 @@ fun DurationWheels(
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(stringResource(R.string.hours), style = MaterialTheme.typography.labelLarge)
             WheelPicker(
-                0..23, hours, { onChange(it, m) },
+                0..maxHours, hours, { onChange(it, m) },
                 format = { it.toString() },
                 modifier = Modifier.width(88.dp).padding(top = 4.dp).testTag("wheel_hours"),
             )
